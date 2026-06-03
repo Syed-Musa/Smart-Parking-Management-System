@@ -1,0 +1,513 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+}
+
+:root {
+  --chart-occupied: oklch(0.7 0.18 55);
+  --chart-free: oklch(0.65 0.17 155);
+  --chart-reserved: oklch(0.72 0.14 85);
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.18 0.02 260);
+  --card: oklch(1 0 0 / 0.72);
+  --card-foreground: oklch(0.18 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 260);
+  --primary: oklch(0.52 0.19 255);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.94 0.02 255);
+  --secondary-foreground: oklch(0.28 0.04 260);
+  --muted: oklch(0.95 0.01 255);
+  --muted-foreground: oklch(0.48 0.03 260);
+  --accent: oklch(0.62 0.2 195);
+  --accent-foreground: oklch(0.12 0.02 260);
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.88 0.02 255 / 0.8);
+  --input: oklch(0.88 0.02 255);
+  --ring: oklch(0.52 0.19 255);
+  --sidebar: oklch(0.97 0.01 255 / 0.85);
+  --sidebar-foreground: oklch(0.22 0.03 260);
+  --sidebar-border: oklch(0.88 0.02 255 / 0.6);
+  --sidebar-accent: oklch(0.92 0.03 255);
+  --sidebar-accent-foreground: oklch(0.22 0.03 260);
+}
+
+.dark {
+  --chart-occupied: oklch(0.75 0.16 55);
+  --chart-free: oklch(0.72 0.14 155);
+  --chart-reserved: oklch(0.78 0.12 85);
+  --background: oklch(0.14 0.02 260);
+  --foreground: oklch(0.96 0.01 255);
+  --card: oklch(0.2 0.03 260 / 0.55);
+  --card-foreground: oklch(0.96 0.01 255);
+  --popover: oklch(0.18 0.03 260);
+  --popover-foreground: oklch(0.96 0.01 255);
+  --primary: oklch(0.68 0.17 255);
+  --primary-foreground: oklch(0.12 0.02 260);
+  --secondary: oklch(0.24 0.03 260);
+  --secondary-foreground: oklch(0.92 0.01 255);
+  --muted: oklch(0.22 0.03 260);
+  --muted-foreground: oklch(0.68 0.03 260);
+  --accent: oklch(0.72 0.14 195);
+  --accent-foreground: oklch(0.12 0.02 260);
+  --destructive: oklch(0.62 0.2 25);
+  --border: oklch(0.32 0.04 260 / 0.7);
+  --input: oklch(0.28 0.04 260);
+  --ring: oklch(0.68 0.17 255);
+  --sidebar: oklch(0.16 0.03 260 / 0.92);
+  --sidebar-foreground: oklch(0.94 0.01 255);
+  --sidebar-border: oklch(0.3 0.04 260 / 0.6);
+  --sidebar-accent: oklch(0.24 0.04 260);
+  --sidebar-accent-foreground: oklch(0.96 0.01 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -20%,
+        oklch(0.62 0.2 195 / 0.12),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 100% 0%,
+        oklch(0.52 0.19 255 / 0.1),
+        transparent
+      );
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(
+        ellipse 80% 50% at 50% -20%,
+        oklch(0.52 0.19 255 / 0.15),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 0% 100%,
+        oklch(0.62 0.2 195 / 0.08),
+        transparent
+      );
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply rounded-xl border border-border/60 bg-card/80 shadow-lg backdrop-blur-md;
+  }
+}
+
+/* Auth UI */
+@keyframes auth-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auth-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes auth-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12px, -18px) scale(1.05);
+  }
+}
+
+@keyframes auth-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.auth-fade-up {
+  animation: auth-fade-up 0.55s ease-out both;
+}
+
+.auth-shake {
+  animation: auth-shake 0.35s ease-in-out;
+}
+
+.auth-glass-ring {
+  background: linear-gradient(
+    135deg,
+    oklch(0.52 0.19 255 / 0.55),
+    oklch(0.62 0.2 195 / 0.35),
+    oklch(0.68 0.17 255 / 0.2)
+  );
+  box-shadow:
+    0 0 40px -12px oklch(0.52 0.19 255 / 0.45),
+    0 24px 48px -24px oklch(0 0 0 / 0.25);
+}
+
+.auth-glass-panel {
+  @apply bg-card/85 backdrop-blur-xl;
+}
+
+.auth-role-card:active {
+  transform: scale(0.98);
+}
+
+.auth-orb {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  animation: auth-float 14s ease-in-out infinite;
+}
+
+.auth-orb-1 {
+  top: -8rem;
+  right: 10%;
+  height: 18rem;
+  width: 18rem;
+  background: oklch(0.52 0.19 255 / 0.12);
+}
+
+.auth-orb-2 {
+  bottom: -6rem;
+  left: 5%;
+  height: 14rem;
+  width: 14rem;
+  background: oklch(0.62 0.2 195 / 0.1);
+  animation-delay: -5s;
+}
+
+.auth-pulse-glow {
+  background: radial-gradient(
+    circle at 30% 20%,
+    oklch(1 0 0 / 0.15),
+    transparent 55%
+  );
+  animation: auth-pulse 6s ease-in-out infinite;
+}
+
+.dark .auth-glass-ring {
+  box-shadow:
+    0 0 48px -10px oklch(0.68 0.17 255 / 0.35),
+    0 24px 56px -28px oklch(0 0 0 / 0.5);
+}
+
+/* Shimmer loading */
+@keyframes shimmer-slide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.92 0.01 255 / 0.4) 0%,
+    oklch(0.96 0.01 255 / 0.9) 50%,
+    oklch(0.92 0.01 255 / 0.4) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-slide 1.6s ease-in-out infinite;
+}
+
+.dark .shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.22 0.03 260 / 0.5) 0%,
+    oklch(0.28 0.04 260 / 0.9) 50%,
+    oklch(0.22 0.03 260 / 0.5) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .dashboard-fade-up,
+  .dashboard-row-fade,
+  .slot-card,
+  .terminal-result-success,
+  .terminal-result-error,
+  .ticket-card-print,
+  .auth-fade-up {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Dashboard (legacy CSS animations — prefer Framer Motion) */
+@keyframes dashboard-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dashboard-row-fade {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.dashboard-fade-up {
+  animation: dashboard-fade-up 0.5s ease-out both;
+}
+
+.dashboard-row-fade {
+  animation: dashboard-row-fade 0.4s ease-out both;
+}
+
+.dashboard-page .glass-card {
+  @apply transition-shadow duration-300;
+}
+
+.chart-theme-vars {
+  --chart-occupied: var(--chart-occupied);
+  --chart-free: var(--chart-free);
+}
+
+/* Parking slot grid */
+@keyframes slot-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.slot-card {
+  animation: slot-fade-in 0.45s ease-out both;
+}
+
+.slot-grid {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.05),
+    0 4px 24px -8px oklch(0.52 0.19 255 / 0.12);
+}
+
+.dark .slot-grid {
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.06),
+    0 4px 32px -12px oklch(0 0 0 / 0.4);
+}
+
+/* Parking control center */
+.parking-lot-panel {
+  border: 1px solid oklch(0.52 0.19 255 / 0.15);
+  background: linear-gradient(
+    165deg,
+    oklch(0.98 0.01 255 / 0.5) 0%,
+    oklch(0.96 0.02 255 / 0.25) 50%,
+    oklch(0.94 0.02 260 / 0.15) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.06),
+    0 8px 32px -12px oklch(0.52 0.19 255 / 0.2);
+}
+
+.dark .parking-lot-panel {
+  border-color: oklch(0.32 0.04 260 / 0.6);
+  background: linear-gradient(
+    165deg,
+    oklch(0.18 0.03 260 / 0.9) 0%,
+    oklch(0.15 0.03 260 / 0.7) 50%,
+    oklch(0.14 0.02 260 / 0.5) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.04),
+    0 12px 40px -16px oklch(0 0 0 / 0.55);
+}
+
+.parking-lot-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: oklch(0.52 0.19 255 / 0.07);
+  z-index: 0;
+}
+
+.dark .parking-lot-watermark {
+  color: oklch(0.68 0.17 255 / 0.08);
+}
+
+/* Parking terminal */
+@keyframes terminal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 oklch(0.65 0.17 155 / 0.5);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 6px oklch(0.65 0.17 155 / 0);
+  }
+}
+
+@keyframes terminal-result-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes terminal-result-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-6px);
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes ticket-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.terminal-pulse {
+  animation: terminal-pulse 2s ease-in-out infinite;
+}
+
+.terminal-result-success {
+  animation: terminal-result-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.terminal-result-error {
+  animation: terminal-result-shake 0.5s ease-in-out, terminal-result-in 0.4s ease-out both;
+}
+
+.ticket-card-print {
+  animation: ticket-card-in 0.5s ease-out both;
+}
+
+.terminal-panel {
+  position: relative;
+}
+
+.terminal-scanner .scanner-corners::before,
+.terminal-scanner .scanner-corners::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: oklch(0.68 0.17 255);
+  border-style: solid;
+  z-index: 11;
+}
+
+.terminal-scanner .scanner-corners::before {
+  top: 12px;
+  left: 12px;
+  border-width: 3px 0 0 3px;
+  border-radius: 4px 0 0 0;
+}
+
+.terminal-scanner .scanner-corners::after {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 3px 3px 0;
+  border-radius: 0 0 4px 0;
+}
+
+/* html5-qrcode theming */
+#html5-qrcode-anchor-scan-type-change,
+#html5-qrcode-button-camera-stop,
+#html5-qrcode-button-file-selection {
+  font-size: 12px !important;
+}
+
+[id^="html5-qrcode"] img[alt="Info icon"] {
+  display: none;
+}
